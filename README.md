@@ -1,1 +1,1 @@
-# rsschool-node-js-2026
+# crud-api
