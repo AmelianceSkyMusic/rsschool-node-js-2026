@@ -26,3 +26,5 @@
 .lh/
 
 .ameliance*.sh
+
+.env
