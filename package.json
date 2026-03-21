@@ -15,7 +15,12 @@
 	"type": "module",
 	"main": "src/index.ts",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"start": "node dist/index.js",
+		"build": "node esbuild.config.js",
+		"start:dev": "nodemon",
+		"start:prod": "npm run build && npm run start",
+		"start:multi": "node --watch src/index-multi.ts",
+		"dev": "node --watch src/index.ts"
 	},
 	"dependencies": {
 		"fastify": "^5.8.2"
