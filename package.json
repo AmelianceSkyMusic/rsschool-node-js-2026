@@ -21,7 +21,7 @@
 		"start:prod": "npm run build && npm run start",
 		"start:multi": "node --watch src/multi/index.ts",
 		"test": "vitest --exclude '**/*.integration.ts'",
-		"test:run": "vitest run --exclude '**/*.integration.ts'",
+		"test:dev": "vitest run --exclude '**/*.integration.ts'",
 		"test:coverage": "vitest run --coverage",
 		"test:multi": "vitest run src/multi/__test__/crud.integration.ts",
 		"dev": "node --watch src/index.ts"
