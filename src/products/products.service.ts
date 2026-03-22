@@ -17,6 +17,6 @@ export const productsService = {
 		return db.products.update({ id, ...product });
 	},
 	deleteProductById: ({ id }: IdRequest) => {
-		return db.products.deleteById({ id });
+		return db.products.delete({ id });
 	},
 };

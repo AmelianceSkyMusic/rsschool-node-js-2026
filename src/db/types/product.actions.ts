@@ -10,6 +10,6 @@ export type ProductActions = {
 		getById: ({ id }: IdRequest) => ProductResponse | null;
 		add: (product: CreateProductRequest) => Product;
 		update: ({ id, ...product }: IdRequest & UpdateProductRequest) => ProductResponse | null;
-		deleteById: ({ id }: IdRequest) => boolean;
+		delete: ({ id }: IdRequest) => boolean;
 	};
 };

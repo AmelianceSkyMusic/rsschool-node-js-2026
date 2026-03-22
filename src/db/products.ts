@@ -56,7 +56,7 @@ export const createProductsActions = ({ get, set }: CreateStore<InitDbData>): Pr
 
 			return updatedProduct;
 		},
-		deleteById: ({ id }: IdRequest) => {
+		delete: ({ id }: IdRequest) => {
 			const products = get().products;
 			const productToDelete = products[id];
 			if (!productToDelete) return false;
