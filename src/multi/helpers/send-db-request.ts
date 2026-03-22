@@ -5,7 +5,7 @@ import type { WorkerResponse } from '../types/worker-response.ts';
 export function sendDbRequest(action: WorkerRequest['action'], payload: WorkerRequest['payload']) {
 	const requestId = crypto.randomUUID();
 
-	console.log('└ Action:', action);
+	console.log(`     [${action}]`);
 
 	return new Promise((resolve) => {
 		const handler = (message: WorkerResponse) => {

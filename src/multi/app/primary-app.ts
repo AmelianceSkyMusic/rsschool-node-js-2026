@@ -39,7 +39,7 @@ export const createPrimaryApp = (workers: Worker[]) => {
 
 	app.all('*', async (request, reply) => {
 		const workerPort = startPort + portIncrement;
-		console.log('┌ Worker port:', workerPort);
+		console.log(workerPort, 'run:');
 		const workerBaseUrl = `http://localhost:${workerPort}${request.url}`;
 
 		const method = request.method;
