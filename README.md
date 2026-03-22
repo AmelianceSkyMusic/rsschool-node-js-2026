@@ -69,9 +69,26 @@ npm run test
 # single run
 npm run test:run
 
+# multi-process tests
+npm run test:multi
+
 # test coverage
 npm run test:coverage
 ```
+
+#### Run multi-process tests
+
+1. Start server in multi-process mode in one terminal
+
+   ```bash
+   npm run start:multi
+   ```
+
+2. Run multi-process tests in another terminal
+
+   ```bash
+   npm run test:multi
+   ```
 
 ## Environment Variables
 
@@ -140,25 +157,44 @@ PUT `/api/products/{id}`
 │   │       ├── db-crash.test.ts
 │   │       ├── error-handling.test.ts
 │   │       └── page-not-found.test.ts
-│   ├── common/                                    # Common files for all modules
+│   ├── common/                                   # Common files for all modules
 │   │   └── schemas/
 │   │       └── id-param.schema.ts
-│   ├── db/                                        # Database
+│   ├── db/                                       # Database
 │   │   ├── types/
 │   │   │   ├── db.ts
 │   │   │   └── product.actions.ts
 │   │   ├── create-db.ts
 │   │   ├── db.ts
 │   │   ├── init-db-data.ts
-│   │   └── products.ts                            # Products database operations
-│   ├── products/                                  # Products module
+│   │   └── products.ts
+│   ├── multi/                                    # Multi-process implementation
+│   │   ├── __test__/                             # Tests
+│   │   │   └── crud.integration.ts
+│   │   ├── app/                                  # Multi-process App
+│   │   │   ├── create-routes.ts
+│   │   ├── constants/                            # Multi-process Constants
+│   │   │   ├── worker-command.ts
+│   │   │   └── worker-message-type.ts
+│   │   ├── helpers/                              # Multi-process Helpers
+│   │   │   └── send-db-request.ts
+│   │   ├── products/                             # Multi-process Products module
+│   │   │   ├── products.controller.ts
+│   │   │   ├── products.module.ts
+│   │   │   └── products.service.ts
+│   │   ├── types/                                # Multi-process Types
+│   │   │   ├── worker-request.ts
+│   │   │   ├── worker-response.ts
+│   │   │   └── worker.ts
+│   │   └── index.ts                              # Entry point for multi-process implementation
+│   ├── products/                                 # Products module
 │   │   ├── schemas/
 │   │   │   ├── create-product-request.schema.ts
 │   │   │   └── update-product-request.schema.ts
 │   │   ├── products.controller.ts
 │   │   ├── products.module.ts
 │   │   └── products.service.ts
-│   ├── types/                                     # Types
+│   ├── types/                                    # Types
 │   │   ├── common/
 │   │   │   └── request/
 │   │   │       └── id.request.ts
@@ -171,23 +207,23 @@ PUT `/api/products/{id}`
 │   │       ├── product-id.ts
 │   │       ├── product.ts
 │   │       └── products.ts
-│   ├── utils/                                     # Utils
+│   ├── utils/                                    # Utilities
 │   │   └── create-store.ts
-│   ├── app.ts                                     # Application entry point
-│   ├── create-routes.ts                           # Routes creation
-│   └── index.ts                                   # Application entry point
-├── .editorconfig                                  # editor configuration
-├── .env                                           # environment variables (not in git)
-├── .env.example                                   # example of environment variables
-├── .gitignore
-├── .prettierrc.cjs                                # prettier configuration
-├── esbuild.config.js                              # esbuild configuration
-├── nodemon.json                                   # nodemon configuration
+│   ├── app.ts                                    # Application entry point
+│   ├── create-routes.ts                          # Routes creation
+│   └── index.ts                                  # Main entry point
+├── .editorconfig                                 # Editor configuration
+├── .env                                          # Environment variables (not in git)
+├── .env.example                                  # Environment variables example
+├── .gitignore                                    # Git ignore file
+├── .prettierrc.cjs                               # Prettier configuration
+├── esbuild.config.js                             # esbuild configuration
+├── nodemon.json                                  # nodemon configuration
 ├── package-lock.json
 ├── package.json
 ├── README.md
-├── tsconfig.json                                  # typescript configuration
-└── vitest.config.ts                               # vitest configuration
+├── tsconfig.json                                 # TypeScript configuration
+└── vitest.config.ts                              # Vitest configuration
 ```
 
 ## Technical requirements
