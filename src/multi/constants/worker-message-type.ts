@@ -1,0 +1,4 @@
+export const WORKER_MESSAGE_TYPE = {
+	DB_REQUEST: 'DB_REQUEST',
+	DB_RESPONSE: 'DB_RESPONSE',
+} as const;
