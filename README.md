@@ -18,7 +18,7 @@ The assignment for the Node.js course at The Rolling Scopes School involves crea
    cd rsschool-node-js-2026
    ```
 
-3. Switching to the task branch if needed (crud-api )
+3. Switching to the task branch if needed (crud-api)
 
    ```bash
    git checkout crud-api
@@ -62,15 +62,18 @@ npm run start
 
 ### Run tests
 
+#### Basic scripts
+
+```bash
+# single run
+npm run test
+```
+
+#### Other tests
+
 ```bash
 # dev mode
-npm run test
-
-# single run
-npm run test:run
-
-# multi-process tests
-npm run test:multi
+npm run test:dev
 
 # test coverage
 npm run test:coverage
