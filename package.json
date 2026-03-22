@@ -19,10 +19,11 @@
 		"build": "node esbuild.config.js",
 		"start:dev": "nodemon",
 		"start:prod": "npm run build && npm run start",
-		"start:multi": "node --watch src/index-multi.ts",
+		"start:multi": "node --watch src/multi/index.ts",
 		"test": "vitest",
 		"test:run": "vitest run",
 		"test:coverage": "vitest run --coverage",
+		"test:multi": "npx vitest src/multi/__test__/crud.integration.ts --run",
 		"dev": "node --watch src/index.ts"
 	},
 	"dependencies": {

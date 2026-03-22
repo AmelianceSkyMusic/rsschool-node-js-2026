@@ -6,7 +6,7 @@ export default defineConfig({
 	test: {
 		environment: 'node',
 		globals: true,
-		include: ['src/**/*.test.{ts,js}'],
+		include: ['src/**/*.test.{ts,js}', 'src/**/*.integration.{ts,js}'],
 		exclude: ['**/node_modules/**', '**/._backup/**'],
 		includeSource: ['./src/**/*.{js,ts}'],
 		coverage: {
