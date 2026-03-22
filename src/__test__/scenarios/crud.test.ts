@@ -15,6 +15,8 @@ describe('CRUD Scenario', () => {
 		});
 		const resp = await fetchResponse.json();
 
+		expect(fetchResponse.statusCode).toBe(200);
+
 		expect(Array.isArray(resp)).toBe(true);
 		expect(resp.length === 0).toBe(true);
 	});
@@ -26,6 +28,8 @@ describe('CRUD Scenario', () => {
 			body: createProductRequest,
 		});
 		const resp = await fetchResponse.json();
+
+		expect(fetchResponse.statusCode).toBe(201);
 
 		expect(resp).toBeTypeOf('object');
 		expect(Array.isArray(resp)).toBe(false);
@@ -53,6 +57,8 @@ describe('CRUD Scenario', () => {
 		});
 		const resp = await fetchResponse.json();
 
+		expect(fetchResponse.statusCode).toBe(200);
+
 		expect(resp).toBeTypeOf('object');
 		expect(Array.isArray(resp)).toBe(false);
 
@@ -78,6 +84,8 @@ describe('CRUD Scenario', () => {
 			body: updateProductRequest,
 		});
 		const resp = await fetchResponse.json();
+
+		expect(fetchResponse.statusCode).toBe(200);
 
 		expect(resp.name).toBe(updateProductRequest.name);
 		expect(resp.description).toBe(updateProductRequest.description);
@@ -106,6 +114,8 @@ describe('CRUD Scenario', () => {
 			url: `/api/products/${productId}`,
 		});
 		const resp = await fetchResponse.json();
+
+		expect(fetchResponse.statusCode).toBe(404);
 
 		expect(resp.message).toBe('Product not found');
 	});
