@@ -69,7 +69,7 @@ npm run start
 npm run test
 ```
 
-#### Other tests
+#### Other scripts
 
 ```bash
 # dev mode
