@@ -1,0 +1,41 @@
+{
+	"name": "rsschool-node-js-2026",
+	"version": "1.0.0",
+	"description": "crud-api",
+	"homepage": "https://github.com/AmelianceSkyMusic/rsschool-node-js-2026#readme",
+	"bugs": {
+		"url": "https://github.com/AmelianceSkyMusic/rsschool-node-js-2026/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/AmelianceSkyMusic/rsschool-node-js-2026.git"
+	},
+	"license": "ISC",
+	"author": "amelianceskymusic@gmail.com",
+	"type": "module",
+	"main": "src/index.ts",
+	"scripts": {
+		"start": "node dist/index.js",
+		"build": "node esbuild.config.js",
+		"start:dev": "nodemon",
+		"start:prod": "npm run build && npm run start",
+		"start:multi": "node --watch src/multi/index.ts",
+		"test": "vitest --exclude '**/*.integration.ts'",
+		"test:dev": "vitest run --exclude '**/*.integration.ts'",
+		"test:coverage": "vitest run --coverage",
+		"test:multi": "vitest run src/multi/__test__/crud.integration.ts",
+		"dev": "node --watch src/index.ts"
+	},
+	"dependencies": {
+		"fastify": "^5.8.2"
+	},
+	"devDependencies": {
+		"@types/node": "^25.5.0",
+		"@vitest/coverage-v8": "^4.1.0",
+		"esbuild": "^0.27.4",
+		"nodemon": "^3.1.14",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3",
+		"vitest": "^4.1.0"
+	}
+}
